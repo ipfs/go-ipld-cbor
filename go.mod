@@ -7,7 +7,7 @@ require (
 	github.com/ipfs/go-cid v0.6.2
 	github.com/ipfs/go-ipld-format v0.6.4
 	github.com/multiformats/go-multihash v0.2.3
-	github.com/polydawn/refmt v0.90.0
+	github.com/polydawn/refmt v0.90.1
 	github.com/whyrusleeping/cbor-gen v0.3.1
 )
 
