@@ -724,3 +724,13 @@ func TestBigIntRoundtrip(t *testing.T) {
 	}
 
 }
+
+func TestSerializationErrorIsValue(t *testing.T) {
+	err := NewSerializationError(errors.New("boom"))
+	if !errors.Is(err, SerializationError{}) {
+		t.Fatal("expected errors.Is(err, SerializationError{}) to be true")
+	}
+	if !errors.Is(err, &SerializationError{}) {
+		t.Fatal("expected errors.Is(err, &SerializationError{}) to be true")
+	}
+}
