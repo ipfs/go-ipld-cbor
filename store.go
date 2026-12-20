@@ -180,8 +180,12 @@ func (se SerializationError) Unwrap() error {
 }
 
 func (se SerializationError) Is(o error) bool {
-	_, ok := o.(*SerializationError)
-	return ok
+	switch o.(type) {
+	case SerializationError, *SerializationError:
+		return true
+	default:
+		return false
+	}
 }
 
 func NewMemCborStore() IpldStore {
